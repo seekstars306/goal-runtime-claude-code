@@ -1,0 +1,35 @@
+{
+  "name": "@seekstars/goal-runtime-claude-code",
+  "version": "3.5.0",
+  "description": "Goal runtime wrapper for Claude Code with observable runner progress, file-change monitoring, dependency-policy-aware execution, plan generation, visual UI, settings, and cross-platform Claude detection.",
+  "type": "module",
+  "bin": {
+    "plan": "./dist/cli/plan.js",
+    "goal": "./dist/cli/goal.js",
+    "cc-plan": "./dist/cli/plan.js",
+    "cc-goal": "./dist/cli/goal.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "keywords": [
+    "claude-code",
+    "goal",
+    "agent",
+    "automation",
+    "planning",
+    "vscode"
+  ],
+  "author": "seekstars",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test:syntax": "node --check dist/cli/plan.js && node --check dist/cli/goal.js"
+  }
+}

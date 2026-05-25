@@ -1,0 +1,44 @@
+{
+  // Goal Runtime settings. Copy to .goal-runtime/settings.jsonc and edit.
+  "agent": {
+    // "auto" searches Claude Code across PATH/npm/global/common locations.
+    "bin": "auto",
+    // Permission mode used during goal execution.
+    "permissionMode": "auto",
+    // Permission mode used during plan generation. Use "default" to avoid Claude Code internal Plan Mode swallowing JSON output. Use "plan" only if your Claude Code version still prints raw JSON in plan mode.
+    "planPermissionMode": "default",
+    // Fallback mode if auto is unsupported.
+    "fallbackPermissionMode": "acceptEdits"
+  },
+  "execution": {
+    // Values: safe, long, untilDone
+    "mode": "safe",
+    "maxSteps": 20,
+    "maxMinutes": 120,
+    "long": { "maxSteps": 80, "maxMinutes": 480 },
+    "untilDone": { "maxSteps": 200, "maxMinutes": 1440 }
+  },
+  "dependencies": {
+    // off | ask | auto
+    "autoInstall": "ask",
+    "allowedPackageManagers": ["npm", "pip", "winget", "maven", "gradle"],
+    "requireApprovalFor": ["winget", "globalInstall", "systemPackages"],
+    "denyCommands": ["curl | sh", "Invoke-WebRequest | Invoke-Expression", "rm -rf", "del /s /q"]
+  },
+  "plan": {
+    "previewAfterGenerate": true,
+    "previewAfterRevise": true,
+    "archiveBeforeRevise": true,
+    "requireFreshWhenExecuted": true
+  },
+  "ui": {
+    "port": 17860,
+    "openBrowser": true,
+    "cacheForm": true
+  },
+  "logging": {
+    "level": "normal",
+    "jsonl": true,
+    "writeRunLog": true
+  }
+}
